@@ -1,68 +1,108 @@
-# Candidate API (FastAPI + MongoDB Atlas)
+# 🚀 Candidate Management API
 
-Built using **FastAPI + MongoDB Atlas**. Resume parsing uses **pdfplumber**.
+A backend system built using **FastAPI** and **MongoDB Atlas** that allows creating candidate profiles, uploading resumes, extracting key information (name, email, skills), and storing structured data in a database.
 
-## Setup
+---
 
-### 1) Create and activate a virtual environment (recommended)
+## 📌 Features
 
-PowerShell:
+- Create candidate profiles
+- Upload resume (PDF)
+- Extract name, email, and skills from resume
+- Store data in MongoDB Atlas
+- Input validation using Pydantic
+- Proper error handling for invalid inputs
 
-```powershell
-cd D:\AimPloy\candidate-api
+---
+
+## 🛠️ Tech Stack
+
+- **FastAPI** – Backend framework
+- **MongoDB Atlas** – Cloud database
+- **pdfplumber** – PDF text extraction
+- **Pydantic** – Data validation
+
+---
+
+## ⚙️ Setup Instructions
+
+### 1. Clone the repository
+
+```bash
+git clone <your-github-repo-link>
+cd candidate-api
+2. Create virtual environment
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-```
-
-### 2) Install dependencies
-
-```powershell
+3. Install dependencies
 pip install -r requirements.txt
-```
+4. Set environment variable
+$env:MONGO_URI="mongodb+srv://<username>:<password>@cluster0.mongodb.net/?retryWrites=true&w=majority"
 
-### 3) Set MongoDB connection string
+⚠️ Do NOT hardcode credentials in code. Use environment variables for security.
 
-Set `MONGO_URI` (recommended: do not hardcode secrets in code):
-
-```powershell
-$env:MONGO_URI="mongodb+srv://<user>:<password>@<cluster>/?appName=<appName>"
-```
-
-Notes:
-- If Atlas won’t connect, check **Network Access / IP allowlist** and credentials.
-
-## Run
-
-```powershell
+▶️ Run the Application
 uvicorn app.main:app --reload
-```
 
-Open Swagger docs at `http://127.0.0.1:8000/docs`.
+Open Swagger UI:
+👉 http://127.0.0.1:8000/docs
 
-## Demo flow (docs-driven)
+📡 API Endpoints
+Method	Endpoint	Description
+POST	/candidates	Create a candidate
+GET	/candidates	Get all candidates
+POST	/candidates/{id}/upload	Upload resume
+DELETE	/candidates/{id}	Delete candidate
+GET	/	Health check
+🧪 Sample Requests & Responses
+➤ Create Candidate
 
-### 1) Create candidate
+Request:
 
-`POST /candidates`
-
-```json
 {
   "name": "Ejaz",
-  "email": "ejaz@gmail.com"
+  "email": "ejazbelgaum10@gmail.com"
 }
-```
 
-### 2) Upload resume PDF
+Response:
 
-`POST /candidates/{id}/upload` and upload a `.pdf`.
+{
+  "id": "69bfbabad9bfa8602a0f90ea"
+}
+➤ Upload Resume
 
-### 3) Get candidates
+Response:
 
-`GET /candidates`
+{
+  "message": "Resume uploaded & parsed",
+  "data": {
+    "name": "Ejaz Belgaum",
+    "email": "ejazbelgaum10@gmail.com",
+    "skills": ["Python", "SQL", "Machine Learning"]
+  }
+}
+➤ Get Candidates
 
-## Common errors
+Response:
 
-- **ObjectId error**: ensure `candidate_id` is a valid MongoDB ObjectId string.
-- **Mongo not connecting**: check Atlas password and IP allowlist.
-- **PDF not reading**: try a different resume PDF (text extraction varies by PDF type).
-
+[
+  {
+    "_id": "...",
+    "name": "Ejaz",
+    "email": "ejazbelgaum10@gmail.com",
+    "resume_path": "uploads/...",
+    "parsed_data": {
+      "name": "Ejaz Belgaum",
+      "email": "ejazbelgaum10@gmail.com",
+      "skills": ["Python", "SQL"]
+    }
+  }
+]
+⚠️ Common Issues
+MongoDB connection failed
+Check username/password
+Ensure IP allowlist includes 0.0.0.0/0
+Invalid ObjectId
+Ensure correct candidate ID format
+PDF parsing issues
+Some PDFs may not extract text properly****
